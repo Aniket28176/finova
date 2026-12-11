@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => {
         // Cookies are httpOnly, so we proxy the API in development to keep
         // requests same-origin and let the session cookie flow through.
         '/api': {
-          target: env.VITE_PROXY_TARGET || 'http://localhost:5001',
+          target: env.VITE_PROXY_TARGET || 'http://localhost:5000',
           changeOrigin: true,
         },
       },

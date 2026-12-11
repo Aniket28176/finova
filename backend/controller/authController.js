@@ -59,7 +59,13 @@ const login = async (req, res) => {
         }
 
         const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "1h" });
-        res.cookie("token", token, { httpOnly: true, maxAge: 3600000 });
+        const isProd = process.env.NODE_ENV === "production";
+        res.cookie("token", token, {
+            httpOnly: true,
+            maxAge: 3600000,
+            sameSite: isProd ? "none" : "lax",
+            secure: isProd,
+        });
         res.json({
             message: "Login successful",
             role: user.role
@@ -71,7 +77,12 @@ const login = async (req, res) => {
 }
 
 const logout = (req, res) => {
-    res.clearCookie("token");
+    const isProd = process.env.NODE_ENV === "production";
+    res.clearCookie("token", {
+        httpOnly: true,
+        sameSite: isProd ? "none" : "lax",
+        secure: isProd,
+    });
     res.json({ message: "Logout successful" });
 }
 
