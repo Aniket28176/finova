@@ -85,7 +85,7 @@ const createCustomerAccount = async (req, res) => {
             role: "customer",
             isAdmin: false,
             isActive: true
-        }], { session });
+        }], { session, ordered: true });
 
         let accountNumber;
         do {
@@ -97,7 +97,7 @@ const createCustomerAccount = async (req, res) => {
             accountNumber,
             accountType: accountType || "savings",
             status: "active"
-        }], { session });
+        }], { session, ordered: true });
 
         await session.commitTransaction();
         res.status(201).json({

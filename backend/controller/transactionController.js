@@ -82,7 +82,7 @@ const transfer = async (req, res) => {
                 reference: crypto.randomUUID(),
                 description: `Transfer from account ${senderAccount.accountNumber}`
             }
-        ], { session });
+        ], { session, ordered: true });
 
         await session.commitTransaction();
         res.status(201).json({ message: "Transfer successful" });

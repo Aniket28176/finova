@@ -160,7 +160,7 @@ const deposit = async (req, res) => {
                 type: "DEPOSIT",
                 reference: crypto.randomUUID(),
                 description: `Cash deposit by admin ${req.user.id}`
-            }], { session });
+            }], { session, ordered: true });
 
             await session.commitTransaction();
             return res.json({ message: "Money deposited successfully" });
@@ -214,7 +214,7 @@ const withdraw = async (req, res) => {
                 type: "WITHDRAWAL",
                 reference: crypto.randomUUID(),
                 description: `Cash withdrawal by admin ${req.user.id}`
-            }], { session });
+            }], { session, ordered: true });
 
             await session.commitTransaction();
             return res.json({ message: "Money withdrawn successfully" });
