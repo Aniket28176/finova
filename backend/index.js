@@ -10,6 +10,7 @@ const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:3000",
   "https://finova-psi-ten.vercel.app",
+  "https://finova-ruby-iota.vercel.app",
   process.env.FRONTEND_URL,
 ].filter(Boolean);
 
